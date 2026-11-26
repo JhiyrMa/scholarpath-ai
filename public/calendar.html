@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calendar | ScholarPath AI</title>
+    <meta name="description" content="Scholarship deadlines and your preparation tasks in one view.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/glass.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/pages/app.css">
+    <link rel="stylesheet" href="assets/css/pages/calendar.css">
+</head>
+<body class="app" data-page="calendar">
+    <a class="skip-link" href="#page">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar glass-strong" id="sidebar" aria-label="Sidebar"></aside>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+            <main class="page" id="page">
+                <div class="page-head">
+                    <h1 id="page-title">Deadline calendar</h1>
+                    <p id="page-sub">Scholarship deadlines and your preparation tasks in one view.</p>
+                </div>
+                <section class="glass pad" style="margin-bottom:1rem" aria-labelledby="rem-title">
+                    <h2 id="rem-title">Reminders</h2>
+                    <div id="reminders"></div>
+                </section>
+                <div class="cal-layout">
+                    <section class="glass pad" aria-label="Month view">
+                        <div class="cal-bar">
+                            <div class="cal-nav">
+                                <button class="icon-btn" id="prev" type="button" aria-label="Previous month"><i data-lucide="chevron-left"></i></button>
+                                <h2 id="month-title" aria-live="polite"></h2>
+                                <button class="icon-btn" id="next" type="button" aria-label="Next month"><i data-lucide="chevron-right"></i></button>
+                            </div>
+                            <div class="row">
+                                <button class="btn btn-sm" id="today" type="button">Today</button>
+                                <div class="segmented" id="scope" role="group" aria-label="Which deadlines to show">
+                                    <button type="button" data-scope="all" aria-pressed="true">All</button>
+                                    <button type="button" data-scope="saved" aria-pressed="false">Saved</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cal-grid" id="grid"></div>
+                        <div class="cal-legend" aria-label="Legend">
+                            <span><i class="dot urgent"></i>Within 7 days</span>
+                            <span><i class="dot soon"></i>Within 30 days</span>
+                            <span><i class="dot normal"></i>Later</span>
+                            <span><i class="dot closed"></i>Closed</span>
+                            <span><i class="dot task"></i>Task</span>
+                        </div>
+                    </section>
+                    <section class="glass pad" aria-labelledby="agenda-title">
+                        <div class="field"><label for="jump">Filter by month</label><select class="select" id="jump"></select></div>
+                        <h2 id="agenda-title">This month</h2>
+                        <div id="agenda"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="nav-scrim" id="nav-scrim"></div>
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="assets/js/pages/calendar.js"></script>
+</body>
+</html>

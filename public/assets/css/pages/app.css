@@ -1,0 +1,121 @@
+/* app.css - pieces shared by several app pages: scholarship cards, eligibility, dashboard, onboarding, finder */
+
+/* ---- Scholarship card ------------------------------------------------------ */
+.sch-card { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6); transition: box-shadow 0.2s, transform 0.2s; }
+.sch-card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+.sch-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); flex-wrap: wrap; }
+.sch-country { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.92rem; color: var(--ink-2); }
+.sch-card h3 { margin: 0; font-size: 1.2rem; }
+.sch-card h3 a { color: var(--ink); text-decoration: none; }
+.sch-card h3 a:hover { color: var(--accent-600); text-decoration: underline; }
+.sch-org { margin: 0; font-size: 0.92rem; color: var(--ink-3); }
+.sch-tags { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sch-facts { display: grid; gap: var(--s2); margin: 0; font-size: 0.93rem; }
+.sch-facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2); }
+.sch-facts dt { color: var(--ink-3); }
+.sch-facts dd { margin: 0; color: var(--ink); }
+.sch-summary { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+.sch-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: auto; padding-top: var(--s2); }
+
+.match-why { margin: 0; padding: var(--s4) var(--s5); font-size: 0.95rem; color: var(--ink-2); background: var(--accent-50); border-radius: var(--r-md); border: 1px solid var(--accent-100); }
+.match-why strong { color: var(--ink); }
+details.more { font-size: 0.93rem; }
+details.more summary { cursor: pointer; font-weight: 600; color: var(--accent-600); min-height: 2rem; display: flex; align-items: center; }
+details.more ul { margin: var(--s2) 0 0; color: var(--ink-2); }
+
+/* ---- Finder ---------------------------------------------------------------- */
+.filters { padding: var(--s5) var(--s6); margin-bottom: var(--s5); }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: var(--s4); align-items: end; }
+.filter-grid .field { margin: 0; }
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+.pager { display: flex; justify-content: center; align-items: center; gap: var(--s3); margin-top: var(--s5); }
+.compare-tray {
+    position: fixed; left: 50%; bottom: var(--s4); z-index: 40;
+    display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap; justify-content: center;
+    width: max-content; max-width: calc(100vw - 2rem);
+    padding: var(--s3) var(--s4);
+    transform: translateX(-50%);
+}
+.compare-tray .names { font-size: 0.92rem; font-weight: 600; color: var(--ink-2); }
+
+/* ---- Detail page ------------------------------------------------------------- */
+.detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); align-items: flex-start; margin-bottom: var(--s5); }
+.detail-head h1 { margin-bottom: var(--s2); }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.info-list { display: grid; gap: var(--s3); margin: 0; }
+.info-list div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.info-list div:last-child { border-bottom: 0; padding-bottom: 0; }
+.info-list dt { color: var(--ink-3); font-size: 0.93rem; }
+.info-list dd { margin: 0; }
+.tick-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+.tick-list li { display: flex; gap: var(--s2); align-items: flex-start; }
+.tick-list [data-lucide] { margin-top: 0.25rem; color: var(--accent); }
+@media (max-width: 900px) { .detail-grid { grid-template-columns: minmax(0, 1fr); } .info-list div { grid-template-columns: minmax(0, 1fr); gap: var(--s1); } }
+
+/* ---- Eligibility ------------------------------------------------------------- */
+.verdict { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s4) var(--s5); border-radius: var(--r-md); }
+.verdict .dot { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; }
+.verdict .dot [data-lucide] { width: 1.5rem; height: 1.5rem; }
+.verdict h3 { margin: 0 0 var(--s1); font-size: 1.4rem; }
+.verdict p { margin: 0; color: var(--ink-2); }
+.verdict-eligible { background: var(--good-bg); } .verdict-eligible .dot { background: var(--surface); color: var(--good); }
+.verdict-potentially_eligible { background: var(--accent-100); } .verdict-potentially_eligible .dot { background: var(--surface); color: var(--accent-600); }
+.verdict-not_eligible { background: var(--bad-bg); } .verdict-not_eligible .dot { background: var(--surface); color: var(--bad); }
+.verdict-more_info_required { background: var(--warn-bg); } .verdict-more_info_required .dot { background: var(--surface); color: var(--warn); }
+
+.checks { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s3); }
+.check { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s3); padding: var(--s3) var(--s4); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); }
+.check .ico { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; }
+.check-pass .ico { color: var(--good); background: var(--good-bg); }
+.check-fail .ico { color: var(--bad); background: var(--bad-bg); }
+.check-unknown .ico, .check-manual .ico { color: var(--warn); background: var(--warn-bg); }
+.check h4 { margin: 0; }
+.check .req { margin: 0; font-size: 0.88rem; color: var(--ink-3); }
+.check .why { margin: var(--s1) 0 0; font-size: 0.95rem; color: var(--ink-2); }
+.next-steps { margin-top: var(--s4); }
+.next-steps h3 { font-size: 1.05rem; }
+
+/* ---- Dashboard ----------------------------------------------------------------- */
+.stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); margin-bottom: var(--s6); }
+.stat { padding: var(--s5) var(--s6); }
+.stat b { display: block; font-family: var(--font-display); font-size: 2.4rem; line-height: 1.1; letter-spacing: -0.03em; }
+.stat span { font-size: 0.92rem; color: var(--ink-2); }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.reminders { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.reminder { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s3); border-radius: var(--r-md); background: var(--surface-2); border: 1px solid var(--line); }
+.reminder .when { flex: none; min-width: 4.4rem; }
+.reminder strong { display: block; line-height: 1.3; }
+.reminder span.sub { font-size: 0.88rem; color: var(--ink-3); }
+.status-bar { display: flex; height: 0.7rem; overflow: hidden; border-radius: var(--r-pill); background: var(--neutral-bg); margin: var(--s3) 0; }
+.status-bar span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 0.9rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.4rem; border-radius: 50%; }
+@media (max-width: 900px) { .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Onboarding / profile --------------------------------------------------------- */
+.wizard { max-width: 48rem; }
+.wizard-steps { display: flex; gap: var(--s2); margin-bottom: var(--s5); }
+.wizard-steps li { flex: 1; list-style: none; }
+.wizard-steps { padding: 0; }
+.wizard-steps li span { display: block; height: 0.35rem; margin-bottom: var(--s2); background: var(--neutral-bg); border-radius: var(--r-pill); }
+.wizard-steps li.done span, .wizard-steps li.current span { background: var(--accent); }
+.wizard-steps li { font-size: 0.9rem; font-weight: 600; color: var(--ink-3); }
+.wizard-steps li.current { color: var(--ink); }
+.wizard-nav { display: flex; justify-content: space-between; gap: var(--s3); margin-top: var(--s5); }
+.add-row { display: flex; gap: var(--s2); margin-top: var(--s3); }
+.add-row .input { max-width: 16rem; }
+.two-cols { align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+@media (max-width: 720px) { .two-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Additions: card header icon, featured ribbon, profile sections ---------------------- */
+.sch-head { display: flex; gap: var(--s4); align-items: flex-start; }
+.sch-head .icon-chip { width: 2.8rem; height: 2.8rem; }
+.sch-head > div { min-width: 0; flex: 1; }
+.sch-card.is-featured { border-color: var(--accent); }
+.sch-card .ribbon { margin-left: auto; }
+.form-section { margin-bottom: var(--s7); }
+.form-section > h2 { margin-bottom: var(--s2); }
+.form-section > .lead { color: var(--ink-3); margin-bottom: var(--s5); }
+.steps-list { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); }
+.steps-list li { counter-increment: step; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.steps-list li::before { content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; font-weight: 700; font-size: 0.9rem; color: var(--accent-600); background: var(--accent-100); border-radius: 50%; }

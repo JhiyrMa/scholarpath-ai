@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find scholarships | ScholarPath AI</title>
+    <meta name="description" content="Search by level, country, field and funding. Open any result for full details and your eligibility.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/glass.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/pages/app.css">
+</head>
+<body class="app" data-page="finder">
+    <a class="skip-link" href="#page">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar glass-strong" id="sidebar" aria-label="Sidebar"></aside>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+            <main class="page" id="page">
+                <div class="page-head">
+                    <h1 id="page-title">Find scholarships</h1>
+                    <p id="page-sub">Search by level, country, field and funding. Open any result for full details and your eligibility.</p>
+                </div>
+                <form class="glass filters" id="filters" role="search" aria-label="Scholarship filters">
+                    <div class="filter-grid">
+                        <div class="field"><label for="f-q">Keyword or interest</label><div class="input-group"><i data-lucide="search"></i><input class="input" id="f-q" name="q" type="search" maxlength="100" placeholder="e.g. engineering, Japan"></div></div>
+                        <div class="field"><label for="f-rank">Current education level</label><select class="select" id="f-rank" name="rank"></select></div>
+                        <div class="field"><label for="f-country">Destination country</label><select class="select" id="f-country" name="country"></select></div>
+                        <div class="field"><label for="f-field">Study field</label><select class="select" id="f-field" name="field"></select></div>
+                        <div class="field"><label for="f-funding_type">Funding</label><select class="select" id="f-funding_type" name="funding_type"></select></div>
+                        <div class="field"><label for="f-category">Category</label><select class="select" id="f-category" name="category"></select></div>
+                        <div class="field"><label for="f-study_level">Program type</label><select class="select" id="f-study_level" name="study_level"></select></div>
+                        <div class="field"><label for="f-app_status">Application status</label><select class="select" id="f-app_status" name="app_status"></select></div>
+                        <div class="field"><label for="f-verification">Verification</label><select class="select" id="f-verification" name="verification"></select></div>
+                        <div class="field"><label for="f-sort">Sort by</label><select class="select" id="f-sort" name="sort"><option value="deadline">Nearest deadline</option><option value="name">Name (A to Z)</option><option value="funding">Most funding</option><option value="newest">Newest</option></select></div>
+                    </div>
+                    <div class="row" style="margin-top:1rem">
+                        <button class="btn btn-sm" id="use-profile" type="button"><i data-lucide="user-round"></i>Use my profile</button>
+                        <button class="btn btn-sm btn-ghost" id="clear-filters" type="button">Clear filters</button>
+                    </div>
+                </form>
+                <div class="results-bar"><strong id="result-count" aria-live="polite">Loading...</strong><span class="small muted">Year 8&ndash;13 or equivalent education levels</span></div>
+                <div class="grid grid-cards" id="results"></div>
+                <div class="pager" id="pager"></div>
+            </main>
+        </div>
+    </div>
+    <div class="nav-scrim" id="nav-scrim"></div>
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="assets/js/pages/finder.js"></script>
+</body>
+</html>

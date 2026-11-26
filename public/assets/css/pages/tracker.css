@@ -1,0 +1,34 @@
+/* tracker.css - application tracker */
+.status-strip { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); }
+.track-card { padding: var(--s6); display: grid; gap: var(--s5); }
+.track-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); align-items: flex-start; }
+.track-head h3 { margin: 0 0 var(--s1); font-size: 1.2rem; }
+.track-head h3 a { color: var(--ink); text-decoration: none; }
+.track-head h3 a:hover { color: var(--accent-600); text-decoration: underline; }
+.track-head p { margin: 0; color: var(--ink-3); font-size: 0.92rem; }
+
+.stepper { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.stepper li { text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--ink-3); line-height: 1.25; }
+.stepper li::before { content: ""; display: block; height: 0.4rem; margin-bottom: 0.35rem; background: var(--neutral-bg); border-radius: var(--r-pill); }
+.stepper li.done::before { background: var(--accent); opacity: 0.5; }
+.stepper li.current { color: var(--accent-600); }
+.stepper li.current::before { background: var(--accent); opacity: 1; }
+.stepper.is-rejected li.current { color: var(--bad); }
+.stepper.is-rejected li.current::before { background: var(--bad); opacity: 1; }
+.stepper.is-accepted li.current { color: var(--good); }
+.stepper.is-accepted li.current::before { background: var(--good); opacity: 1; }
+
+.track-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); }
+.track-body h4 { margin-bottom: var(--s2); }
+.tasks { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: 2px; }
+.task { display: flex; align-items: center; gap: var(--s2); min-height: 2.5rem; padding: 0 var(--s2); border-radius: var(--r-sm); }
+.task:hover { background: var(--hover); }
+.task input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); flex: none; }
+.task label { flex: 1; min-width: 0; cursor: pointer; }
+.task.is-done label { color: var(--ink-3); text-decoration: line-through; }
+.task .due { font-size: 0.82rem; color: var(--ink-3); white-space: nowrap; }
+.task .due.overdue { color: var(--bad); font-weight: 600; }
+.task-add { display: flex; gap: var(--s2); }
+.task-add .input { min-height: 2.4rem; }
+.track-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); }
+@media (max-width: 800px) { .track-body { grid-template-columns: minmax(0, 1fr); } .stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--s3); } }

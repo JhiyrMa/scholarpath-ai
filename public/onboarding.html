@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile | ScholarPath AI</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/glass.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/pages/app.css">
+</head>
+<body class="app" data-page="profile">
+    <a class="skip-link" href="#page">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar glass-strong" id="sidebar" aria-label="Sidebar"></aside>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+            <main class="page" id="page">
+                <div class="page-head">
+                    <p class="eyebrow" id="page-eyebrow">Step 1 of 4</p>
+                    <h1 id="page-title">Tell us about you</h1>
+                    <p id="page-sub">A few questions so we can match you with the right scholarships. Only your education level is required. You can change everything later.</p>
+                </div>
+                <div id="form-error"></div>
+                <div class="wizard">
+                    <ol class="wizard-steps" aria-label="Progress">
+                        <li class="current"><span></span>About you</li>
+                        <li><span></span>Study plans</li>
+                        <li><span></span>Grades and funding</li>
+                        <li><span></span>Your story</li>
+                    </ol>
+
+                    <form id="profile-form" class="glass-strong pad" novalidate>
+                        <!-- STEP 1 -->
+                        <div data-step="1">
+                            <h2>Where are you now?</h2>
+                            <p class="muted">Schools name their years differently, so pick the closest match.</p>
+
+                            <div class="field" data-field="education_level_id">
+                                <label for="education_level_id">Current education level <span class="muted small">(required)</span></label>
+                                <select class="select" id="education_level_id" name="education_level_id" required></select>
+                                <p class="error-text" role="alert"></p>
+                            </div>
+                            <div class="field" data-field="school_name">
+                                <label for="school_name">School name <span class="muted small">(optional)</span></label>
+                                <input class="input" id="school_name" name="school_name" type="text" maxlength="150" placeholder="e.g. Greenfield International School" autocomplete="organization">
+                                <p class="error-text" role="alert"></p>
+                            </div>
+                            <div class="two-cols">
+                                <div class="field" data-field="nationality">
+                                    <label for="nationality">Nationality <span class="muted small">(optional)</span></label>
+                                    <select class="select" id="nationality" name="nationality"></select>
+                                    <span class="hint">Some scholarships are only open to certain nationalities.</span>
+                                    <p class="error-text" role="alert"></p>
+                                </div>
+                                <div class="field" data-field="current_country">
+                                    <label for="current_country">Country you live in <span class="muted small">(optional)</span></label>
+                                    <select class="select" id="current_country" name="current_country"></select>
+                                    <p class="error-text" role="alert"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2 -->
+                        <div data-step="2" class="hidden">
+                            <h2>What do you want to study, and where?</h2>
+                            <p class="muted">Pick everything that interests you. This is what drives your recommendations.</p>
+                            <fieldset class="field" data-field="interests">
+                                <legend class="label">Academic interests <span class="muted small">(pick up to 12)</span></legend>
+                                <div class="chips" id="interests-chips"></div>
+                                <div class="add-row"><input class="input" id="interest-add" type="text" maxlength="100" placeholder="Add your own interest" aria-label="Add your own interest"><button class="btn btn-sm" id="interest-add-btn" type="button"><i data-lucide="plus"></i>Add</button></div>
+                                <p class="error-text" role="alert"></p>
+                            </fieldset>
+                            <div class="field" data-field="intended_major">
+                                <label for="intended_major">Intended future major</label>
+                                <input class="input" id="intended_major" name="intended_major" type="text" maxlength="100" list="major-list" placeholder="e.g. Computer Science" autocomplete="off">
+                                <datalist id="major-list"></datalist>
+                                <p class="error-text" role="alert"></p>
+                            </div>
+                            <fieldset class="field" data-field="preferred_countries">
+                                <legend class="label">Preferred countries to study in <span class="muted small">(pick up to 8)</span></legend>
+                                <div class="chips" id="countries-chips"></div>
+                                <div class="add-row"><input class="input" id="country-add" type="text" maxlength="100" placeholder="Add another country" aria-label="Add another country"><button class="btn btn-sm" id="country-add-btn" type="button"><i data-lucide="plus"></i>Add</button></div>
+                                <p class="error-text" role="alert"></p>
+                            </fieldset>
+                        </div>
+
+                        <!-- STEP 3 -->
+                        <div data-step="3" class="hidden">
+                            <h2>Grades, language and funding</h2>
+                            <p class="muted">All optional, but without them we cannot check academic, language or need-based requirements.</p>
+                            <div class="two-cols">
+                                <div class="field" data-field="academic_percent">
+                                    <label for="academic_percent">Average score (%)</label>
+                                    <input class="input" id="academic_percent" name="academic_percent" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 84">
+                                    <span class="hint">Your overall average as a percentage.</span>
+                                    <p class="error-text" role="alert"></p>
+                                </div>
+                                <div class="field" data-field="financial_need">
+                                    <label for="financial_need">Do you need financial support?</label>
+                                    <select class="select" id="financial_need" name="financial_need"></select>
+                                    <span class="hint">Used only for need-based scholarships.</span>
+                                    <p class="error-text" role="alert"></p>
+                                </div>
+                            </div>
+                            <div class="two-cols">
+                                <div class="field" data-field="language_test">
+                                    <label for="language_test">English test</label>
+                                    <select class="select" id="language_test" name="language_test"></select>
+                                    <p class="error-text" role="alert"></p>
+                                </div>
+                                <div class="field" data-field="language_score">
+                                    <label for="language_score">Test score</label>
+                                    <input class="input" id="language_score" name="language_score" type="number" min="0" max="120" step="0.5" inputmode="decimal" placeholder="e.g. 6.5">
+                                    <span class="hint">The overall score on the test you chose.</span>
+                                    <p class="error-text" role="alert"></p>
+                                </div>
+                            </div>
+                            <fieldset class="field" data-field="funding_preference">
+                                <legend class="label">Funding you are looking for</legend>
+                                <div class="chips" id="funding-chips"></div>
+                                <p class="error-text" role="alert"></p>
+                            </fieldset>
+                        </div>
+
+                        <!-- STEP 4 -->
+                        <div data-step="4" class="hidden">
+                            <h2>Your story</h2>
+                            <div class="alert" role="note" style="margin-bottom:2rem"><i data-lucide="shield-check"></i><p>Write only things that are true. Scholarship committees check, and the AI will never invent achievements for you. This information helps the assistant give advice that fits you.</p></div>
+                            <div class="field" data-field="extracurriculars">
+                                <label for="extracurriculars">Activities and interests outside class</label>
+                                <textarea class="textarea" id="extracurriculars" name="extracurriculars" maxlength="1500" placeholder="Clubs, sports, volunteering, part-time work, projects..."></textarea>
+                                <p class="error-text" role="alert"></p>
+                            </div>
+                            <div class="field" data-field="achievements">
+                                <label for="achievements">Achievements and awards</label>
+                                <textarea class="textarea" id="achievements" name="achievements" maxlength="1500" placeholder="Competitions, prizes, certificates, things you are proud of..."></textarea>
+                                <p class="error-text" role="alert"></p>
+                            </div>
+                            <div class="field" data-field="goals">
+                                <label for="goals">Long-term educational goals</label>
+                                <textarea class="textarea" id="goals" name="goals" maxlength="1000" placeholder="Where do you hope your education takes you?"></textarea>
+                                <p class="error-text" role="alert"></p>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav">
+                            <button class="btn" id="btn-back" type="button"><i data-lucide="arrow-left"></i>Back</button>
+                            <span></span>
+                            <button class="btn btn-primary" id="btn-next" type="button">Next<i data-lucide="arrow-right"></i></button>
+                            <button class="btn btn-primary hidden" id="btn-save" type="submit"><i data-lucide="check"></i>Save and see my matches</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="nav-scrim" id="nav-scrim"></div>
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="assets/js/pages/onboarding.js"></script>
+</body>
+</html>

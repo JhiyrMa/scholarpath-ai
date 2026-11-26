@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | ScholarPath AI</title>
+    <meta name="description" content="Your ScholarPath AI dashboard: saved scholarships, deadlines and best matches.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/glass.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/pages/app.css">
+</head>
+<body class="app" data-page="dashboard">
+    <a class="skip-link" href="#page">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar glass-strong" id="sidebar" aria-label="Sidebar"></aside>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+            <main class="page" id="page">
+                <div class="page-head">
+                    <h1 id="page-title"><span id="greeting">Welcome back</span></h1>
+                    <p id="page-sub"><span id="summary-line">Here is where things stand.</span></p>
+                </div>
+                <div id="profile-prompt"></div>
+                <div class="stat-row" id="stats"><div class="glass stat skeleton"></div><div class="glass stat skeleton"></div><div class="glass stat skeleton"></div><div class="glass stat skeleton"></div></div>
+                <div class="dash-grid">
+                    <div class="stack">
+                        <section class="glass pad" aria-labelledby="rem-title">
+                            <div class="section-title"><h2 id="rem-title">Coming up</h2><a class="btn btn-sm btn-ghost" href="calendar.html">Open calendar</a></div>
+                            <div id="reminders"></div>
+                        </section>
+                        <section class="glass pad" aria-labelledby="match-title">
+                            <div class="section-title"><h2 id="match-title">Best matches for you</h2><a class="btn btn-sm btn-ghost" href="recommendations.html">See all</a></div>
+                            <div id="matches"></div>
+                        </section>
+                    </div>
+                    <div class="stack">
+                        <section class="glass pad" aria-labelledby="pipe-title">
+                            <div class="section-title"><h2 id="pipe-title">My applications</h2><a class="btn btn-sm btn-ghost" href="tracker.html">Open</a></div>
+                            <div id="pipeline"></div>
+                        </section>
+                        <section class="glass pad" aria-labelledby="quick-title">
+                            <h2 id="quick-title">Quick actions</h2>
+                            <div class="stack" style="gap:.5rem">
+                                <a class="btn btn-block" href="finder.html"><i data-lucide="search"></i>Find scholarships</a>
+                                <a class="btn btn-block" href="eligibility.html"><i data-lucide="badge-check"></i>Check my eligibility</a>
+                                <a class="btn btn-block" href="assistant.html"><i data-lucide="message-circle"></i>Ask the assistant</a>
+                                <a class="btn btn-block" href="guidance.html"><i data-lucide="pen-line"></i>Get application help</a>
+                            </div>
+                            <div id="completeness" style="margin-top:1.25rem"></div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="nav-scrim" id="nav-scrim"></div>
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Application help | ScholarPath AI</title>
+    <meta name="description" content="Structure, prompts and feedback for essays, CVs and interviews. You write it; we help you do it well.">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <script src="assets/js/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/glass.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/pages/app.css">
+    <link rel="stylesheet" href="assets/css/pages/assistant.css">
+</head>
+<body class="app" data-page="guidance">
+    <a class="skip-link" href="#page">Skip to content</a>
+    <div class="app-shell">
+        <aside class="sidebar glass-strong" id="sidebar" aria-label="Sidebar"></aside>
+        <div class="app-main">
+            <header class="topbar" id="topbar"></header>
+            <main class="page" id="page">
+                <div class="page-head">
+                    <h1 id="page-title">Application help</h1>
+                    <p id="page-sub">Structure, prompts and feedback for essays, CVs and interviews. You write it; we help you do it well.</p>
+                </div>
+                <div class="alert" style="margin-bottom:1rem"><i data-lucide="shield-check"></i><p>Only write things that are true. We won&rsquo;t help invent achievements, grades or experiences, and you are responsible for reviewing and personalising everything you submit.</p></div>
+                <div class="split">
+                    <form class="glass pad" id="guidance-form" novalidate>
+                        <div class="field" data-field="type"><label for="g-type">What are you working on?</label><select class="select" id="g-type" name="type"></select><p class="error-text" role="alert"></p></div>
+                        <div class="field"><span class="label">What do you need?</span>
+                            <div class="segmented" id="mode" role="group" aria-label="Kind of help">
+                                <button type="button" data-mode="guide" aria-pressed="true">Guide me</button>
+                                <button type="button" data-mode="feedback" aria-pressed="false">Review my draft</button>
+                            </div>
+                        </div>
+                        <div class="field" data-field="scholarship_id"><label for="g-sch">Scholarship (optional)</label><select class="select" id="g-sch" name="scholarship_id"></select><p class="error-text" role="alert"></p></div>
+                        <div class="field" data-field="notes"><label for="g-notes">Notes about your real experiences (optional)</label><textarea class="textarea" id="g-notes" name="notes" maxlength="2000" placeholder="Projects, responsibilities, challenges you handled, what you learned"></textarea><p class="error-text" role="alert"></p></div>
+                        <div class="field hidden" id="draft-field" data-field="draft"><label for="g-draft">Your draft</label><textarea class="textarea" id="g-draft" name="draft" maxlength="6000" rows="10" placeholder="Paste your draft here"></textarea><p class="error-text" role="alert"></p></div>
+                        <button class="btn btn-primary btn-block" type="submit"><i data-lucide="sparkles"></i><span id="submit-label">Get my guide</span></button>
+                    </form>
+                    <section class="glass-strong pad output-card" aria-live="polite" aria-label="Result" id="output"></section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <div class="nav-scrim" id="nav-scrim"></div>
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+    <script type="module" src="assets/js/pages/guidance.js"></script>
+</body>
+</html>

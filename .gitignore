@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.bak
+node_modules/
+vendor/
+.vscode/
+.idea/
+.vercel/
+.render/

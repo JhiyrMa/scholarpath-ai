@@ -1,0 +1,49 @@
+/* resources.css - guides page */
+.toc { position: sticky; top: var(--s3); z-index: 5; display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s2); margin-bottom: var(--s8); background: var(--glass-strong); border: 1px solid var(--line); border-radius: var(--r-pill); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); width: fit-content; max-width: 100%; }
+.toc a { padding: 0.4rem 1rem; font-weight: 600; font-size: 0.92rem; color: var(--ink-2); text-decoration: none; border-radius: var(--r-pill); }
+.toc a:hover { color: var(--accent-600); background: var(--accent-100); }
+.res-section { margin-bottom: var(--s9); scroll-margin-top: 5rem; }
+.res-head { max-width: 42rem; margin-bottom: var(--s6); }
+.res-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); letter-spacing: -0.03em; margin-bottom: var(--s3); }
+.res-head p { color: var(--ink-2); margin: 0; }
+.eyebrow-plain { display: inline-block; margin-bottom: var(--s2); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-600); }
+:root[data-theme="dark"] .eyebrow-plain { color: #9DB5FF; }
+
+.timeline { list-style: none; margin: 0; padding: 0 0 0 var(--s6); border-left: 2px solid var(--line-strong); display: grid; gap: var(--s6); }
+.timeline li { position: relative; max-width: 44rem; }
+.timeline li::before { content: ""; position: absolute; left: calc(-1 * var(--s6) - 8px); top: 0.35rem; width: 14px; height: 14px; background: var(--accent); border: 3px solid var(--bg); border-radius: 50%; box-shadow: 0 0 0 2px var(--accent); }
+.timeline .when { display: inline-block; margin-bottom: var(--s2); padding: 0.1rem 0.7rem; font-size: 0.82rem; font-weight: 700; color: var(--accent-600); background: var(--accent-100); border-radius: var(--r-pill); }
+.timeline h3 { margin-bottom: var(--s1); }
+.timeline p { margin: 0; color: var(--ink-2); }
+
+.checklist { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s6); margin: 0; }
+.checklist label { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s2) 0; cursor: pointer; }
+.checklist input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: var(--accent); flex: none; }
+.checklist input:checked + span { color: var(--ink-3); text-decoration: line-through; }
+.checklist small { display: block; color: var(--ink-3); }
+
+.do-dont { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.do-dont h3 { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
+.do-dont .glass:first-child h3 [data-lucide] { color: var(--good); }
+.do-dont .glass:last-child h3 [data-lucide] { color: var(--bad); }
+.tick-list.cross [data-lucide] { color: var(--bad); }
+.res-cta { margin-top: var(--s5); }
+
+.res-section .grid .pad { display: grid; gap: var(--s3); align-content: start; }
+.res-section .grid .pad h3 { margin: var(--s2) 0 0; font-size: 1.1rem; }
+.res-section .grid .pad p { margin: 0; color: var(--ink-2); }
+
+.glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s7); margin: 0; }
+.glossary dt { font-weight: 700; margin-bottom: var(--s1); }
+.glossary dd { margin: 0; color: var(--ink-2); }
+
+.faq { display: grid; gap: var(--s3); max-width: 52rem; }
+.faq details { background: var(--glass); border: 1px solid var(--line); border-radius: var(--r-md); }
+.faq details[open] { background: var(--glass-strong); border-color: var(--line-strong); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s4) var(--s5); font-weight: 650; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; font-size: 1.3rem; line-height: 1; color: var(--accent-600); background: var(--accent-100); border-radius: 50%; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: 0; padding: 0 var(--s5) var(--s5); color: var(--ink-2); max-width: none; }
+
+@media (max-width: 900px) { .checklist, .do-dont, .glossary { grid-template-columns: minmax(0, 1fr); } .toc { border-radius: var(--r-lg); } }
